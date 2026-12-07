@@ -32,5 +32,7 @@ int main()
     printf("%d\n", add(add(1, 2), add(add(3, 4), 5)));
     printf("%d\n", six(add(1, 0), 2, add(1, 2), 4, add(2, 3), 6));
     printf("%d\n", ackermann(2, 3));
+    /* Ten arguments: the last four go on the stack. */
+    printf("%d %d %d %d %d %d %d %d %d\n", 1, 2, 3, 4, 5, 6, add(3, 4), 8, 9);
     return add(20, 22);
 }

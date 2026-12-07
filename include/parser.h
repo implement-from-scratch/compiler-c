@@ -28,6 +28,9 @@
  * the variable it names.
  */
 
+#define MAX_PARAMS 6 /* a function defined here takes at most six parameters */
+#define MAX_ARGS 32  /* a call passes at most this many arguments */
+
 typedef struct node node_t;
 typedef struct obj obj_t;
 

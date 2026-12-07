@@ -6,8 +6,6 @@
 #include <stdio.h>
 #include <string.h>
 
-#define MAX_PARAMS 6 /* arguments are passed in six registers */
-
 static token_t *tok; /* the next token to parse */
 
 static obj_t *g_globals;   /* file-scope objects, newest first */
@@ -548,8 +546,8 @@ static node_t *funcall(void)
         nargs++;
     }
     const type_t *ft = fn->type;
-    if (nargs > MAX_PARAMS) {
-        error_at(loc, "more than %d arguments are not supported", MAX_PARAMS);
+    if (nargs > MAX_ARGS) {
+        error_at(loc, "more than %d arguments are not supported", MAX_ARGS);
     }
     if (nargs < ft->nparams || (nargs > ft->nparams && !ft->variadic)) {
         error_at(loc,

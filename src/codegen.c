@@ -106,27 +106,39 @@ static void store(const type_t *t)
 
 static void gen_call(node_t *n)
 {
-    /* Evaluate the arguments onto the stack, then pop them into the
-     * argument registers: an argument may itself contain a call, which
-     * would overwrite registers already filled. */
+    node_t *args[MAX_ARGS];
+    int nargs = 0;
     for (node_t *arg = n->args; arg; arg = arg->next) {
-        gen_expr(arg);
+        args[nargs++] = arg;
+    }
+    /*
+     * Arguments 7 and up go on the stack, the 7th at the lowest address,
+     * and %rsp must be a multiple of 16 at the call. It is at the start of
+     * every function body, so count what is on the stack now plus the
+     * stack arguments, and pad with 8 bytes if that is odd.
+     */
+    int stack_args = nargs > 6 ? nargs - 6 : 0;
+    int pad = (g_depth + stack_args) % 2;
+    if (pad) {
+        emit("  sub $8, %%rsp");
+        g_depth++;
+    }
+    /* Evaluate the arguments onto the stack from last to first, then pop
+     * the first six into their registers (an argument may itself contain
+     * a call, which would overwrite registers filled earlier). The rest
+     * are left on the stack in the right order. */
+    for (int i = nargs - 1; i >= 0; i--) {
+        gen_expr(args[i]);
         push();
     }
-    for (int i = n->nargs - 1; i >= 0; i--) {
+    for (int i = 0; i < nargs && i < 6; i++) {
         pop(ARG64[i]);
-    }
-    /* %rsp must be a multiple of 16 at the call. It is at the start of
-     * every function body, so it is off by 8 when an odd number of values
-     * is on the stack. */
-    bool odd = g_depth % 2 != 0;
-    if (odd) {
-        emit("  sub $8, %%rsp");
     }
     emit("  mov $0, %%eax"); /* variadic callees read %al: no vector registers used */
     emit("  call %s", n->func->name);
-    if (odd) {
-        emit("  add $8, %%rsp");
+    if (stack_args + pad > 0) {
+        emit("  add $%d, %%rsp", 8 * (stack_args + pad));
+        g_depth -= stack_args + pad;
     }
     /* A callee returning int or char sets only part of %rax. */
     if (n->type->kind == TY_INT) {
