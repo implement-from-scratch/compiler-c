@@ -125,7 +125,7 @@ static void gen_call(node_t *n)
 
 Three details deserve a closer look.
 
-**The arguments are pushed, not computed into registers directly.** An argument can contain a call, as in `add(add(1, 2), add(3, 4))`, and that inner call would overwrite `%rdi` and `%rsi` if they had been filled already. Computing every argument onto the stack first and popping them into registers only at the end avoids that. The arguments are evaluated last to first, as GCC does on x86-64, which leaves the seventh and later arguments on the stack in the order the callee expects.
+**The arguments are pushed, not computed into registers directly.** An argument can contain a call, as in `add(add(1, 2), add(3, 4))`, and that inner call would overwrite `%rdi` and `%rsi` if they had been filled already. Computing every argument onto the stack first and popping them into registers only at the end avoids that. The arguments are evaluated last to first, as GCC usually does on x86-64, which leaves the seventh and later arguments on the stack in the order the callee expects.
 
 **Alignment.** `%rsp` is a multiple of 16 inside every function body, after the prologue (the call pushed 8 bytes, `push %rbp` 8 more, and the frame size is a multiple of 16). Each value on the stack moves it by 8, so `g_depth` says whether it is aligned. If the values on the stack plus the stack arguments are an odd number, 8 bytes of padding go below the arguments, and both are removed after the call.
 

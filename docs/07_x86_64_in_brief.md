@@ -42,7 +42,7 @@ Code compiled by `cmini` calls `printf`, and could be called from code compiled 
 
 - The first six integer or pointer arguments go in `%rdi`, `%rsi`, `%rdx`, `%rcx`, `%r8`, `%r9`, in that order. Further arguments go on the stack, the seventh at the lowest address.
 - The return value comes back in `%rax`. A function returning `int` sets only `%eax`; the upper half of `%rax` is not specified.
-- `%rsp` must be a multiple of 16 at the moment of the `call` instruction. Functions may rely on it, and some do: SSE instructions that save registers to aligned stack slots crash on a misaligned stack, and `printf` uses them.
+- `%rsp` must be a multiple of 16 at the moment of the `call` instruction. Functions may rely on it: compiled code may use SSE instructions such as `movaps`, which require 16-byte-aligned stack slots and crash on others.
 - For a variadic function such as `printf`, `%al` holds the number of vector registers used for floating-point arguments; `cmini` never passes any, so it sets `%eax` to 0 before every call.
 - `%rbx`, `%rbp`, and `%r12` to `%r15` must be preserved by the callee; everything else may be overwritten by any call. `cmini` uses only `%rbp` among those, and restores it.
 

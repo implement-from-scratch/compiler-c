@@ -86,4 +86,4 @@ Each feature `cmini` leaves out touches a known set of places:
 - **A preprocessor**: a stage before the lexer that handles `#include`, `#define`, and conditionals; with it, the programs could include the real `<stdio.h>`, which also needs most of the features above.
 - **Better code**: keeping values in registers instead of on the stack, which [chapter 8](./08_generating_expressions.md) outlines.
 
-With enough of these, a compiler like this one can compile itself. That is the usual milestone for a C compiler written in C, and projects such as chibicc and 8cc have reached it with a few thousand lines.
+With enough of these, a compiler like this one can compile itself. That is the usual milestone for a C compiler written in C, and small compilers such as 8cc and chibicc have reached it.
