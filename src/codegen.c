@@ -365,7 +365,7 @@ static void gen_function(obj_t *fn)
 {
     g_fn = fn;
     assign_offsets(fn);
-    emit("");
+    fputc('\n', g_out); /* a blank line between sections */
     emit("  .globl %s", fn->name);
     emit("  .text");
     emit("%s:", fn->name);
@@ -391,7 +391,7 @@ static void gen_function(obj_t *fn)
 static void gen_data(const obj_t *var)
 {
     const type_t *t = var->type;
-    emit("");
+    fputc('\n', g_out); /* a blank line between sections */
     if (var->is_string) {
         emit("  .section .rodata");
     } else {
@@ -430,6 +430,6 @@ void codegen(obj_t *program, FILE *out)
         }
     }
     /* Tell the linker this code does not need an executable stack. */
-    emit("");
+    fputc('\n', g_out); /* a blank line between sections */
     emit("  .section .note.GNU-stack,\"\",@progbits");
 }

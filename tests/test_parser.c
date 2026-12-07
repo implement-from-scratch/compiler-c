@@ -23,10 +23,14 @@ static obj_t *find(obj_t *prog, const char *name)
     return NULL;
 }
 
-/* The expression of the first statement of f's body. */
+/* The expression of the first statement of f's body that is not a
+ * declaration (a declaration without initializers is an empty block). */
 static node_t *first_expr(obj_t *f)
 {
     node_t *s = f->body->body;
+    while (s->kind == ND_BLOCK) {
+        s = s->next;
+    }
     CHECK(s->kind == ND_EXPR_STMT || s->kind == ND_RETURN);
     return s->lhs;
 }
