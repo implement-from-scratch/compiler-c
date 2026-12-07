@@ -4,7 +4,7 @@
 # tests, one program each), tests/integration.sh (optional end-to-end test).
 # Every repo uses the same target names; see `make help`.
 
-TARGET := app
+TARGET := cmini
 
 CC ?= gcc
 # CFLAGS and LDFLAGS are for the user (make CFLAGS="-O0 -g"). Required flags
@@ -75,7 +75,7 @@ format-check:
 
 lint:
 	cppcheck --enable=warning,performance,portability --error-exitcode=1 --inline-suppr \
-		--suppress=missingIncludeSystem -D_POSIX_C_SOURCE=200809L -Iinclude src tests
+		--suppress=missingIncludeSystem -D_POSIX_C_SOURCE=200809L -Iinclude src $(wildcard tests/*.c)
 
 # Code quoted in docs/ must match the source (see the script for the rules).
 docs-check:

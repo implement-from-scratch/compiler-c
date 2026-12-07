@@ -1,0 +1,6 @@
+// expect: 5:5: expected ';'
+int main()
+{
+    int x = 1
+    return x;
+}
